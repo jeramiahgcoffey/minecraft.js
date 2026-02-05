@@ -1,0 +1,346 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: #000;
+    font-family: 'Courier New', monospace;
+    cursor: none;
+    user-select: none;
+}
+
+#game-canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
+
+#crosshair {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    pointer-events: none;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    z-index: 10;
+    mix-blend-mode: difference;
+}
+
+#hotbar {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    pointer-events: none;
+}
+
+#hotbar-slots {
+    display: flex;
+    gap: 2px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 4px;
+    border-radius: 4px;
+    border: 2px solid rgba(100, 100, 100, 0.8);
+}
+
+.hotbar-slot {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgba(80, 80, 80, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: rgba(30, 30, 30, 0.6);
+}
+
+.hotbar-slot.selected {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.hotbar-slot .slot-count {
+    position: absolute;
+    bottom: 1px;
+    right: 3px;
+    font-size: 11px;
+    color: white;
+    text-shadow: 1px 1px 1px #000;
+    font-weight: bold;
+}
+
+.hotbar-slot .slot-icon {
+    width: 36px;
+    height: 36px;
+    image-rendering: pixelated;
+}
+
+.hotbar-slot .slot-number {
+    position: absolute;
+    top: 1px;
+    left: 3px;
+    font-size: 9px;
+    color: rgba(255,255,255,0.4);
+}
+
+#health-bar {
+    position: fixed;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    pointer-events: none;
+}
+
+#hearts {
+    display: flex;
+    gap: 1px;
+}
+
+.heart {
+    width: 14px;
+    height: 14px;
+    font-size: 14px;
+    line-height: 14px;
+    color: #ff2222;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.8);
+}
+
+.heart.empty {
+    color: #555;
+}
+
+#debug-info {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    color: white;
+    font-size: 12px;
+    z-index: 10;
+    pointer-events: none;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    line-height: 1.5;
+}
+
+#inventory-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#inventory-screen.hidden {
+    display: none;
+}
+
+#inventory-container {
+    background: #c6c6c6;
+    border: 4px solid #555;
+    border-top-color: #fff;
+    border-left-color: #fff;
+    padding: 16px;
+    min-width: 400px;
+    color: #333;
+}
+
+#inventory-container h2 {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 16px;
+    color: #404040;
+}
+
+#inventory-container h3 {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #404040;
+}
+
+#crafting-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 10px;
+    background: rgba(0,0,0,0.1);
+}
+
+#crafting-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 40px);
+    grid-template-rows: repeat(3, 40px);
+    gap: 2px;
+}
+
+#crafting-arrow {
+    font-size: 28px;
+    color: #555;
+}
+
+#crafting-output {
+    width: 48px;
+    height: 48px;
+}
+
+.inv-slot, .craft-slot, .output-slot {
+    width: 40px;
+    height: 40px;
+    background: #8b8b8b;
+    border: 2px solid #555;
+    border-top-color: #373737;
+    border-left-color: #373737;
+    border-right-color: #fff;
+    border-bottom-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+}
+
+.output-slot {
+    width: 48px;
+    height: 48px;
+}
+
+.inv-slot:hover, .craft-slot:hover, .output-slot:hover {
+    background: #aaa;
+}
+
+.inv-slot .slot-icon, .craft-slot .slot-icon, .output-slot .slot-icon {
+    width: 30px;
+    height: 30px;
+    image-rendering: pixelated;
+}
+
+.inv-slot .slot-count, .craft-slot .slot-count, .output-slot .slot-count {
+    position: absolute;
+    bottom: 1px;
+    right: 2px;
+    font-size: 10px;
+    color: white;
+    text-shadow: 1px 1px 1px #000;
+    font-weight: bold;
+}
+
+#inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 40px);
+    gap: 2px;
+    justify-content: center;
+}
+
+#start-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #87CEEB 0%, #4a9 40%, #3a7 60%, #2a5 100%);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+#start-content {
+    text-align: center;
+    color: white;
+}
+
+#start-content h1 {
+    font-size: 72px;
+    text-shadow: 4px 4px 0 #333, 2px 2px 0 #555;
+    margin-bottom: 30px;
+    letter-spacing: 8px;
+}
+
+#start-content > p {
+    font-size: 24px;
+    animation: pulse 1.5s ease-in-out infinite;
+    margin-bottom: 40px;
+}
+
+#controls-info {
+    font-size: 13px;
+    opacity: 0.8;
+    line-height: 2;
+}
+
+#controls-info b {
+    background: rgba(0,0,0,0.3);
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #2d1a0e;
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+#loading-screen.hidden {
+    display: none;
+}
+
+#loading-content {
+    text-align: center;
+}
+
+#loading-bar-container {
+    width: 300px;
+    height: 20px;
+    background: #1a0e06;
+    border: 2px solid #5a3a1e;
+    margin: 16px auto;
+}
+
+#loading-bar {
+    height: 100%;
+    width: 0%;
+    background: #4a8;
+    transition: width 0.3s;
+}
+
+#loading-text {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.block-break-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 5;
+}

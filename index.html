@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="game-canvas"></canvas>
+
+    <div id="crosshair">+</div>
+
+    <div id="hotbar">
+        <div id="hotbar-slots"></div>
+    </div>
+
+    <div id="health-bar">
+        <div id="hearts"></div>
+    </div>
+
+    <div id="debug-info"></div>
+
+    <div id="inventory-screen" class="hidden">
+        <div id="inventory-container">
+            <h2>Inventory</h2>
+            <div id="crafting-area">
+                <h3>Crafting</h3>
+                <div id="crafting-grid"></div>
+                <div id="crafting-arrow">&rarr;</div>
+                <div id="crafting-output"></div>
+            </div>
+            <div id="inventory-grid"></div>
+        </div>
+    </div>
+
+    <div id="start-screen">
+        <div id="start-content">
+            <h1>MINECRAFT</h1>
+            <p>Click to Start</p>
+            <div id="controls-info">
+                <p><b>WASD</b> - Move &nbsp; <b>Space</b> - Jump &nbsp; <b>Shift</b> - Sprint</p>
+                <p><b>Left Click</b> - Break Block &nbsp; <b>Right Click</b> - Place Block</p>
+                <p><b>1-9</b> - Select Hotbar Slot &nbsp; <b>E</b> - Inventory</p>
+                <p><b>F</b> - Toggle Fly Mode &nbsp; <b>Mouse Scroll</b> - Cycle Hotbar</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="loading-screen" class="hidden">
+        <div id="loading-content">
+            <h2>Generating World...</h2>
+            <div id="loading-bar-container">
+                <div id="loading-bar"></div>
+            </div>
+            <p id="loading-text">Preparing terrain...</p>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        }
+    }
+    </script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
